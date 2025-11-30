@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container-edit">
+        <div class="card">
+            <h2 class="card-title">Edit User: <span class="highlight"><%= user.email %></span></h2>
+            <form method="POST" action="/user/<%= user.id %>?_method=PATCH" class="edit-form">
+    
+                <div class="floating-group">
+                    <input id="username" name="username" type="text" value="<%= user.username %>" required placeholder="">
+                    <label for="username">Username</label>
+                </div>
+    
+                <div class="floating-group">
+                    <input id="password" name="password" type="password" required placeholder="">
+                    <label for="password">Password</label>
+                </div>
+    
+                <button type="submit" class="gradient-btn">Update User</button>
+            </form>
+        </div>
+    </div>
+    
+</body>
+</html>

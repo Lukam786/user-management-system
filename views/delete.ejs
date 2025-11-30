@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>delete</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="delete-page">
+        <div class="container">
+          <div class="card">
+            <h2 class="card-title">Delete User</h2>
+            <p class="user-email">To delete this user: <span class="highlight"><%= user.email %></span>, enter the password</p>
+      
+            <form method="post" action="/user/<%= user.id %>?_method=DELETE" class="delete-form">
+              <div class="floating-group">
+                <input type="password" name="password" placeholder=" " required>
+                <label>Password</label>
+              </div>
+      
+              <button type="submit" class="gradient-btn">Delete User</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      
+</body>
+</html>

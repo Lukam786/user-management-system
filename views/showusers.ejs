@@ -1,0 +1,63 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show All Users</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h2 class="title">All Users</h2> 
+      <form method="GET" action="/user/new">
+        <button class="primary-btn">➕ Add New User</button>
+      </form>
+      <div class="table-wrapper">
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Edit</th>
+              <th>Delete</th>
+              <th>Password</th>
+            </tr>
+          </thead>
+  
+          <tbody>
+            <% for (user of users) { %>
+            <tr>
+              <td><%= user.id %></td>
+              <td><%= user.username %></td>
+              <td><%= user.email %></td>
+  
+              <td>
+                <form method="GET" action="/user/<%= user.id %>/edit">
+                  <button class="edit-btn">Edit</button>
+                </form>
+              </td>
+  
+              <td>
+                <form method="GET" action="/user/<%= user.id %>/delete">
+                  <button class="delete-btn">Delete</button>
+                </form>
+              </td>
+              <td>
+                <a class="link-btn" href="/user/<%= user.id %>/changepassword">
+                  Change
+                </a>
+              </td>
+              
+            </tr>
+            <% } %>
+          </tbody>
+  
+        </table>
+      </div>
+  
+    </div>
+  </body>
+  </html> 
+   
